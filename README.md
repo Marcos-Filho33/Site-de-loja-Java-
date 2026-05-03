@@ -1,4 +1,4 @@
-# Loja Java
+# Loja com api em java 
 
 Projeto simples de loja virtual com:
 
