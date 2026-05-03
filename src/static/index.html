@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja Java</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <nav class="topbar">
+                <div>
+                    <span class="eyebrow">Loja em Java</span>
+                    <h1>Uma vitrine simples, elegante e funcional.</h1>
+                </div>
+                <div class="session-box">
+                    <span id="sessionStatus">Visitante</span>
+                    <button id="logoutButton" class="ghost-button hidden">Sair</button>
+                </div>
+            </nav>
+            <div class="hero-grid">
+                <section class="hero-card hero-main">
+                    <p>Front-end e back-end trabalhando juntos no mesmo app Java, com login, produtos, senha e painel de gestão.</p>
+                    <div class="hero-actions">
+                        <a href="#produtos" class="primary-button">Ver produtos</a>
+                        <a href="#conta" class="ghost-button">Minha conta</a>
+                    </div>
+                </section>
+                <section class="hero-card hero-note">
+                    <h2>Acesso inicial</h2>
+                    <p>Administrador:</p>
+                    <strong>admin@lojajava.com</strong>
+                    <strong>admin123</strong>
+                </section>
+            </div>
+        </header>
+
+        <main>
+            <section class="panel auth-panel" id="conta">
+                <div class="panel-title">
+                    <span class="eyebrow">Conta</span>
+                    <h2>Entrar, cadastrar e alterar senha</h2>
+                </div>
+
+                <div class="auth-grid">
+                    <form id="loginForm" class="card form-card">
+                        <h3>Login</h3>
+                        <label>E-mail <input type="email" name="email" placeholder="voce@email.com" required></label>
+                        <label>Senha <input type="password" name="password" placeholder="Sua senha" required></label>
+                        <button type="submit" class="primary-button">Entrar</button>
+                    </form>
+
+                    <form id="registerForm" class="card form-card">
+                        <h3>Criar conta</h3>
+                        <label>Nome <input type="text" name="name" placeholder="Seu nome" required></label>
+                        <label>E-mail <input type="email" name="email" placeholder="novo@email.com" required></label>
+                        <label>Senha <input type="password" name="password" placeholder="Min. 6 caracteres" required></label>
+                        <button type="submit" class="primary-button">Cadastrar</button>
+                    </form>
+
+                    <form id="passwordForm" class="card form-card">
+                        <h3>Alterar senha</h3>
+                        <label>Senha atual <input type="password" name="currentPassword" required></label>
+                        <label>Nova senha <input type="password" name="newPassword" required></label>
+                        <button type="submit" class="primary-button">Salvar nova senha</button>
+                    </form>
+                </div>
+            </section>
+
+            <section class="panel" id="produtos">
+                <div class="panel-title">
+                    <span class="eyebrow">Produtos</span>
+                    <h2>Catálogo da lojinha</h2>
+                </div>
+
+                <div id="productsList" class="product-grid"></div>
+            </section>
+
+            <section class="panel shop-grid">
+                <div class="card basket-card">
+                    <div class="panel-title compact">
+                        <span class="eyebrow">Lojinha</span>
+                        <h2>Carrinho rápido</h2>
+                    </div>
+                    <div id="cartItems" class="cart-items"></div>
+                    <div class="cart-footer">
+                        <strong id="cartTotal">Total: R$ 0,00</strong>
+                        <button id="checkoutButton" class="primary-button">Finalizar pedido</button>
+                    </div>
+                </div>
+
+                <div id="adminPanel" class="card form-card hidden">
+                    <h3>Painel do administrador</h3>
+                    <form id="productForm">
+                        <input type="hidden" name="id">
+                        <label>Nome <input type="text" name="name" required></label>
+                        <label>Descrição <textarea name="description" rows="3" required></textarea></label>
+                        <label>Categoria <input type="text" name="category" required></label>
+                        <label>Preço <input type="number" name="price" min="0.01" step="0.01" required></label>
+                        <label>Estoque <input type="number" name="stock" min="0" step="1" required></label>
+                        <button type="submit" class="primary-button">Salvar produto</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="/app.js"></script>
+</body>
+</html>
