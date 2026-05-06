@@ -27,7 +27,7 @@ java -cp bin App
 3. Abrir no navegador:
 
 ```text
-http://localhost:8080
+http://localhost:9090
 ```
 
 ## Acesso administrador
